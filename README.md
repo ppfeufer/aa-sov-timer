@@ -26,6 +26,7 @@ ______________________________________________________________________
   - [All Timers](#all-timers)
   - [Upcoming Timers (Filtered)](#upcoming-timers-filtered)
   - [Active Timers (Filtered)](#active-timers-filtered)
+- [Requirements](#requirements)
 - [Installation](#installation)
   - [Bare Metal Installation](#bare-metal-installation)
     - [Step 1: Installing the App](#step-1-installing-the-app)
@@ -65,6 +66,24 @@ ______________________________________________________________________
 ### Active Timers (Filtered)<a name="active-timers-filtered"></a>
 
 ![AA Sov Timer (Active Timers)](https://raw.githubusercontent.com/ppfeufer/aa-sov-timer/master/docs/images/presentation/aa-sov-timer-active-filtered.jpg "AA Sov Timer (Active Timers)")
+
+<!-- requirements:generated:start -->
+
+## Requirements<a name="requirements"></a>
+
+> [!NOTE]
+>
+> All requirements except Python are installed or updated automatically if needed.
+>
+> If the required Alliance Auth version is higher than your installed version, update Alliance Auth manually first to prevent issues.
+
+| Requirement                                                            | Version constraint |
+| ---------------------------------------------------------------------- | ------------------ |
+| Python                                                                 | `>=3.11,<3.15`     |
+| [Alliance Auth](https://pypi.org/project/allianceauth/)                | `>=5.5,<6`         |
+| [Django EVEOnline SDE](https://pypi.org/project/django-eveonline-sde/) | `>=2`              |
+
+<!-- requirements:generated:end -->
 
 ## Installation<a name="installation"></a>
 
