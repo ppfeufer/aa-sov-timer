@@ -46,6 +46,9 @@ ______________________________________________________________________
   - [Docker Installation](#docker-installation-1)
   - [Common Steps](#common-steps)
 - [Changelog](#changelog)
+  - [5.3.0 - 2026-11-03](#530---2026-11-03)
+    - [Changed](#changed)
+    - [Removed](#removed)
 - [Translation Status](#translation-status)
 - [Contributing](#contributing)
 
@@ -322,9 +325,25 @@ auth migrate
 
 It is possible that some versions need some more changes. Always read the [changelog] and/or [release notes](https://github.com/ppfeufer/aa-sov-timer/releases) to find out more.
 
+<!-- changelog:generated:start -->
+
 ## Changelog<a name="changelog"></a>
 
-See [CHANGELOG.md][changelog] for a detailed list of changes and improvements.
+### [5.3.0](https://github.com/ppfeufer/aa-sov-timer/compare/v5.2.0...v5.3.0) - 2026-11-03<a name="530---2026-11-03"></a>
+
+#### Changed<a name="changed"></a>
+
+- ESI error handling improved to catch `HTTPError`, `ESIErrorLimitException` and
+  `ESIBucketLimitException`, which can be thrown by `django-esi` when ESI is
+  unavailable or rate-limited.
+
+#### Removed<a name="removed"></a>
+
+- Support for Python 3.10
+
+See the [full changelog](https://github.com/ppfeufer/aa-sov-timer/blob/master/CHANGELOG.md).
+
+<!-- changelog:generated:end -->
 
 ## Translation Status<a name="translation-status"></a>
 
