@@ -2,6 +2,8 @@
 Our Models
 """
 
+__lazy_modules__ = ["esi.stubs", "httpx2"]
+
 # Standard Library
 from collections.abc import Iterable
 from typing import TYPE_CHECKING, Any
