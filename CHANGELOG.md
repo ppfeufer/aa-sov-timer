@@ -49,9 +49,15 @@ Section Order:
 
 <!-- Your changes go here -->
 
+## [5.4.0] - 2026-12-07
+
 ### Changed
 
 - Bump `django-eveonline-sde` dependency to >=2.0.0
+
+### Removed
+
+- Support for Python 3.11
 
 ## [5.3.0] - 2026-11-03
 
@@ -1182,5 +1188,6 @@ And restart your supervisor.
 [5.1.1]: https://github.com/ppfeufer/aa-sov-timer/compare/v5.1.0...v5.1.1 "v5.1.1"
 [5.2.0]: https://github.com/ppfeufer/aa-sov-timer/compare/v5.1.1...v5.2.0 "v5.2.0"
 [5.3.0]: https://github.com/ppfeufer/aa-sov-timer/compare/v5.2.0...v5.3.0 "v5.3.0"
+[5.4.0]: https://github.com/ppfeufer/aa-sov-timer/compare/v5.3.0...v5.4.0 "v5.4.0"
 [alliance auth 3.0.0 release notes]: https://gitlab.com/allianceauth/allianceauth/-/tags/v3.0.0 "Alliance Auth 3.0.0 release notes"
-[in development]: https://github.com/ppfeufer/aa-sov-timer/compare/v5.3.0...HEAD "In Development"
+[in development]: https://github.com/ppfeufer/aa-sov-timer/compare/v5.4.0...HEAD "In Development"
