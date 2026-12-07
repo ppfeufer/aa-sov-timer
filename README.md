@@ -46,7 +46,7 @@ ______________________________________________________________________
   - [Docker Installation](#docker-installation-1)
   - [Common Steps](#common-steps)
 - [Changelog](#changelog)
-  - [5.3.0 - 2026-11-03](#530---2026-11-03)
+  - [5.4.0 - 2026-12-07](#540---2026-12-07)
     - [Changed](#changed)
     - [Removed](#removed)
 - [Translation Status](#translation-status)
@@ -82,7 +82,7 @@ ______________________________________________________________________
 
 | Requirement                                                            | Version constraint |
 | ---------------------------------------------------------------------- | ------------------ |
-| Python                                                                 | `>=3.11,<3.15`     |
+| Python                                                                 | `>=3.12,<3.15`     |
 | [Alliance Auth](https://pypi.org/project/allianceauth/)                | `>=5.5,<6`         |
 | [Django EVEOnline SDE](https://pypi.org/project/django-eveonline-sde/) | `>=2`              |
 
@@ -112,7 +112,7 @@ Make sure you're in the virtual environment (venv) of your Alliance Auth install
 Then install the latest version:
 
 ```shell
-pip install aa-sov-timer==5.3.0
+pip install aa-sov-timer==5.4.0
 ```
 
 #### Step 2: Update Your AA Settings<a name="step-2-update-your-aa-settings"></a>
@@ -191,7 +191,7 @@ Once you have completed all previous steps, restart your AA supervisor service t
 Add the app to your `conf/requirements.txt`:
 
 ```text
-aa-sov-timer==5.3.0
+aa-sov-timer==5.4.0
 ```
 
 #### Step 2: Update Your AA Settings<a name="step-2-update-your-aa-settings-1"></a>
@@ -289,7 +289,7 @@ Then run the following commands from your AA project directory (the one that
 contains `manage.py`).
 
 ```shell
-pip install aa-sov-timer==5.3.0
+pip install aa-sov-timer==5.4.0
 
 python manage.py collectstatic
 python manage.py migrate
@@ -302,7 +302,7 @@ Finally, restart your AA supervisor service.
 To update your existing installation of AA Sovereignty Timer, all you need to do is to update the respective line in your `conf/requirements.txt` file to the latest version.
 
 ```text
-aa-sov-timer==5.3.0
+aa-sov-timer==5.4.0
 ```
 
 Now rebuild your containers and restart them:
@@ -329,17 +329,15 @@ It is possible that some versions need some more changes. Always read the [chang
 
 ## Changelog<a name="changelog"></a>
 
-### [5.3.0](https://github.com/ppfeufer/aa-sov-timer/compare/v5.2.0...v5.3.0) - 2026-11-03<a name="530---2026-11-03"></a>
+### [5.4.0](https://github.com/ppfeufer/aa-sov-timer/compare/v5.3.0...v5.4.0) - 2026-12-07<a name="540---2026-12-07"></a>
 
 #### Changed<a name="changed"></a>
 
-- ESI error handling improved to catch `HTTPError`, `ESIErrorLimitException` and
-  `ESIBucketLimitException`, which can be thrown by `django-esi` when ESI is
-  unavailable or rate-limited.
+- Bump `django-eveonline-sde` dependency to >=2.0.0
 
 #### Removed<a name="removed"></a>
 
-- Support for Python 3.10
+- Support for Python 3.11
 
 See the [full changelog](https://github.com/ppfeufer/aa-sov-timer/blob/master/CHANGELOG.md).
 
