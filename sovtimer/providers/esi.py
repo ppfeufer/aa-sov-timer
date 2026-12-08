@@ -9,8 +9,7 @@ from typing import TYPE_CHECKING, Any
 from aiopenapi3 import ContentTypeError, RequestError
 from httpx2 import Response
 
-# Alliance Auth
-from allianceauth.services.hooks import get_extension_logger
+# Django ESI
 from esi.exceptions import (
     ESIBucketLimitException,
     ESIErrorLimitException,
@@ -19,6 +18,9 @@ from esi.exceptions import (
     HTTPServerError,
 )
 from esi.openapi_clients import ESIClientProvider, EsiOperation
+
+# Alliance Auth
+from allianceauth.services.hooks import get_extension_logger
 
 # AA Sovereignty Timer
 from sovtimer import (
@@ -30,7 +32,7 @@ from sovtimer import (
 from sovtimer.providers.applogger import AppLogger
 
 if TYPE_CHECKING:
-    # Alliance Auth
+    # Django ESI
     from esi.stubs import AllianceDetail, SovereigntyCampaignsGetItem
 
 logger = AppLogger(get_extension_logger(__name__))
