@@ -26,7 +26,7 @@ if TYPE_CHECKING:
     # Third Party
     from httpx2 import Response
 
-    # Alliance Auth
+    # Django ESI
     from esi.stubs import SovereigntyCampaignsGetItem
 
 logger = AppLogger(my_logger=get_extension_logger(name=__name__))
