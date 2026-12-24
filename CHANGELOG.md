@@ -49,6 +49,10 @@ Section Order:
 
 <!-- Your changes go here -->
 
+### Changed
+
+- Improved campaign saving logic to prevent it from being too destructive
+
 ## [5.4.0] - 2026-12-07
 
 ### Changed

@@ -117,7 +117,11 @@ def update_sov_campaigns(use_etags: bool = True, force_refresh: bool = False) ->
 
     # Prepare a list to hold new Campaign instances for bulk creation
     campaigns = []
+    active_campaign_ids = set()
+
     for campaign in campaigns_from_esi:
+        active_campaign_ids.add(campaign.campaign_id)
+
         # Retrieve the previous campaign from the database, if it exists
         previous_campaign = existing_campaigns.get(campaign.campaign_id)
 
@@ -147,11 +151,26 @@ def update_sov_campaigns(use_etags: bool = True, force_refresh: bool = False) ->
             )
         )
 
-    # Delete all existing campaigns from the database
-    Campaign.objects.all().delete()
-
-    # Bulk create the new campaigns in the database
-    Campaign.objects.bulk_create(campaigns, batch_size=500)
+    # Upsert the successful ESI snapshot and remove only campaigns that disappeared
+    # from it. Keeping both operations in one transaction prevents a partial refresh
+    # from leaving the campaign table empty or only partially updated.
+    with transaction.atomic():
+        Campaign.objects.bulk_create(
+            campaigns,
+            batch_size=500,
+            update_conflicts=True,
+            update_fields=[
+                "attackers_score",
+                "defender_score",
+                "event_type",
+                "start_time",
+                "structure",
+                "progress_current",
+                "progress_previous",
+            ],
+            unique_fields=["campaign_id"],
+        )
+        Campaign.objects.exclude(campaign_id__in=active_campaign_ids).delete()
 
     # Log the number of campaigns updated
     logger.info(f"{len(campaigns)} sovereignty campaigns updated from ESI.")

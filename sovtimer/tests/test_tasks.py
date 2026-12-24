@@ -523,6 +523,43 @@ class TestUpdateSovCampaigns(BaseTestCase):
     """
 
     @patch(MODULE + ".Campaign.get_sov_campaigns_from_esi")
+    @patch(MODULE + ".Campaign.objects.exclude")
+    @patch(MODULE + ".Campaign.objects.bulk_create")
+    @patch(MODULE + ".Campaign.objects.all")
+    @patch(MODULE + ".Alliance.bulk_get_or_create_from_esi")
+    def test_upserts_active_campaigns_and_prunes_stale_campaigns(
+        self,
+        mock_bulk_get_or_create,
+        mock_campaign_all,
+        mock_bulk_create,
+        mock_exclude,
+        mock_get_sov_campaigns,
+    ):
+        mock_get_sov_campaigns.return_value = [
+            MagicMock(
+                campaign_id=1001,
+                defender_id=2001,
+                attackers_score=0.3,
+                defender_score=0.7,
+                event_type="type1",
+                start_time="2023-01-01T12:00:00Z",
+                structure_id=3001,
+            )
+        ]
+        mock_campaign_all.return_value = []
+        mock_bulk_get_or_create.return_value = {}
+        mock_exclude.return_value.delete = MagicMock()
+
+        update_sov_campaigns(force_refresh=False)
+
+        mock_bulk_create.assert_called_once()
+        bulk_create_kwargs = mock_bulk_create.call_args.kwargs
+        self.assertTrue(bulk_create_kwargs["update_conflicts"])
+        self.assertEqual(bulk_create_kwargs["unique_fields"], ["campaign_id"])
+        mock_exclude.assert_called_once_with(campaign_id__in={1001})
+        mock_exclude.return_value.delete.assert_called_once_with()
+
+    @patch(MODULE + ".Campaign.get_sov_campaigns_from_esi")
     @patch(MODULE + ".Campaign.objects.bulk_create")
     @patch(MODULE + ".Campaign.objects.all")
     @patch(MODULE + ".Alliance.bulk_get_or_create_from_esi")
@@ -768,9 +805,9 @@ class TestUpdateSovCampaigns(BaseTestCase):
         mock_bulk_get_or_create.assert_called_once_with(
             alliance_ids=set(), force_refresh=False
         )
-        # Campaign.objects.all() is invoked once to read existing campaigns and
-        # once to delete them, so expect two calls.
-        self.assertEqual(mock_campaign_all.call_count, 2)
+        # Campaign.objects.all() is only used to build the progress snapshot.
+        # Stale campaign removal uses exclude(...).delete() instead.
+        self.assertEqual(mock_campaign_all.call_count, 1)
         # bulk_create should be called with an empty list
         mock_bulk_create.assert_called_once()
         created_arg = mock_bulk_create.call_args[0][0]
