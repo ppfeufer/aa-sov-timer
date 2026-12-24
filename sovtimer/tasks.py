@@ -203,12 +203,6 @@ def update_sov_structures(  # pylint: disable=too-many-locals
 
         return
 
-    cache.set(
-        key=Constants.TASK_STRUCTURE_CACHE_KEY,
-        value=True,
-        timeout=Constants.TASK_STRUCTURE_CACHE_TTL,
-    )
-
     # Fetch sovereignty structures from ESI
     structures_from_esi = SovereigntyStructure.get_sov_structures_from_esi(
         use_etags=use_etags, force_refresh=force_refresh
@@ -313,5 +307,11 @@ def update_sov_structures(  # pylint: disable=too-many-locals
 
         # Remove structures that are no longer in the ESI data
         SovereigntyStructure.objects.exclude(pk__in=esi_structure_ids).delete()
+
+    cache.set(
+        key=Constants.TASK_STRUCTURE_CACHE_KEY,
+        value=True,
+        timeout=Constants.TASK_STRUCTURE_CACHE_TTL,
+    )
 
     logger.info(f"{len(sov_structures)} sovereignty structures updated from ESI.")
