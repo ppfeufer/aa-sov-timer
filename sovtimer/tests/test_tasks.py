@@ -76,6 +76,7 @@ class TestUpdateSovStructures(BaseTestCase):
         mock_solar_system_filter.assert_not_called()
         mock_bulk_create.assert_not_called()
         mock_exclude.assert_not_called()
+        mock_cache_set.assert_not_called()
 
     @patch(MODULE + ".SovereigntyStructure.get_sov_structures_from_esi")
     @patch(MODULE + ".cache.get")
@@ -165,6 +166,11 @@ class TestUpdateSovStructures(BaseTestCase):
         self.assertEqual(len(created), 1)
         self.assertEqual(created[0].structure_id, 1001)
         self.assertEqual(created[0].vulnerability_occupancy_level, 1)
+        mock_cache_set.assert_called_once_with(
+            key=Constants.TASK_STRUCTURE_CACHE_KEY,
+            value=True,
+            timeout=Constants.TASK_STRUCTURE_CACHE_TTL,
+        )
 
     @patch(MODULE + ".cache.get")
     @patch(MODULE + ".cache.set")

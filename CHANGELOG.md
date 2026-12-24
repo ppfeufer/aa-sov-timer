@@ -49,9 +49,12 @@ Section Order:
 
 <!-- Your changes go here -->
 
-### Changed
+### Fixed
 
-- Improved campaign saving logic to prevent it from being too destructive
+- Improved sovereignty data refreshes to update campaigns and structures atomically,
+  preventing partial or empty results after failed ESI responses
+- Structure update caching is now applied only after a successful refresh, so temporary
+  ESI failures are retried instead of suppressed for five minutes
 
 ## [5.4.0] - 2026-12-07
 
