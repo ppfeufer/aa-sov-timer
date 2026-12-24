@@ -561,7 +561,7 @@ class TestUpdateSovCampaigns(BaseTestCase):
         mock_bulk_create.assert_called_once()
         bulk_create_kwargs = mock_bulk_create.call_args.kwargs
         self.assertTrue(bulk_create_kwargs["update_conflicts"])
-        self.assertEqual(bulk_create_kwargs["unique_fields"], ["campaign_id"])
+        self.assertNotIn("unique_fields", bulk_create_kwargs)
         mock_exclude.assert_called_once_with(campaign_id__in={1001})
         mock_exclude.return_value.delete.assert_called_once_with()
 

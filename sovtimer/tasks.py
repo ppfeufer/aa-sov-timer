@@ -168,7 +168,6 @@ def update_sov_campaigns(use_etags: bool = True, force_refresh: bool = False) ->
                 "progress_current",
                 "progress_previous",
             ],
-            unique_fields=["campaign_id"],
         )
         Campaign.objects.exclude(campaign_id__in=active_campaign_ids).delete()
 
