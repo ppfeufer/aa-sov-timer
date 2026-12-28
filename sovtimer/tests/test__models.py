@@ -9,14 +9,16 @@ import types
 import typing
 from unittest.mock import MagicMock, patch
 
+# Alliance Auth
+from allianceauth.utils.testing import NoSocketsTestCase
+
 # AA Sovereignty Timer
 from sovtimer.models import Alliance, Campaign, SovereigntyStructure, logger
-from sovtimer.tests import BaseTestCase
 
 MODULE = "sovtimer.models"
 
 
-class TypeCheckingImportBehavior(BaseTestCase):
+class TestTypeCheckingImportBehavior(NoSocketsTestCase):
     """
     Test the TYPE_CHECKING import behavior in sovtimer.models to ensure that type
     checking symbols are only imported when TYPE_CHECKING is True
@@ -116,7 +118,7 @@ class TypeCheckingImportBehavior(BaseTestCase):
         importlib.reload(importlib.import_module(MODULE))
 
 
-class TestAlliance(BaseTestCase):
+class TestAlliance(NoSocketsTestCase):
     """
     Test cases for the Alliance model
     """
@@ -246,7 +248,7 @@ class TestAlliance(BaseTestCase):
         mock_bulk_create.assert_not_called()
 
 
-class TestSovereigntyStructure(BaseTestCase):
+class TestSovereigntyStructure(NoSocketsTestCase):
     """
     Test cases for the SovereigntyStructure model
     """
@@ -512,7 +514,7 @@ class TestSovereigntyStructure(BaseTestCase):
         mock_get.assert_called_once_with(use_etags=True, force_refresh=True)
 
 
-class TestCampaign(BaseTestCase):
+class TestCampaign(NoSocketsTestCase):
     """
     Test cases for the Campaign model
     """

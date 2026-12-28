@@ -13,14 +13,16 @@ from django.contrib.auth import get_user_model
 from django.urls import reverse
 from django.utils.timezone import now
 
+# Alliance Auth
+from allianceauth.utils.testing import NoSocketsTestCase
+
 # AA Sovereignty Timer
-from sovtimer.tests import BaseTestCase
 from sovtimer.views import _fmt_float_to_percentage
 
 MODULE = "sovtimer.views"
 
 
-class TestHelperFmtFloatToPercentage(BaseTestCase):
+class TestHelperFmtFloatToPercentage(NoSocketsTestCase):
     """
     Test the _fmt_float_to_percentage helper function
     """
@@ -41,7 +43,7 @@ class TestHelperFmtFloatToPercentage(BaseTestCase):
         self.assertEqual(_fmt_float_to_percentage(1.0), "100%")
 
 
-class TestDashboard(BaseTestCase):
+class TestDashboard(NoSocketsTestCase):
     """
     Test the dashboard view
     """
@@ -85,7 +87,7 @@ class TestDashboard(BaseTestCase):
         mock_logger.info.assert_called_once_with(msg="Module called by AnonymousUser")
 
 
-class TestDashboardData(BaseTestCase):
+class TestDashboardData(NoSocketsTestCase):
     """
     Test the dashboard_data view
     """
