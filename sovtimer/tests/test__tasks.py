@@ -4,6 +4,9 @@ from unittest.mock import MagicMock, patch
 # Third Party
 from eve_sde.models import SolarSystem
 
+# Alliance Auth
+from allianceauth.utils.testing import NoSocketsTestCase
+
 # AA Sovereignty Timer
 from sovtimer.constants import Constants
 from sovtimer.models import Alliance
@@ -12,12 +15,11 @@ from sovtimer.tasks import (
     update_sov_campaigns,
     update_sov_structures,
 )
-from sovtimer.tests import BaseTestCase
 
 MODULE = "sovtimer.tasks"
 
 
-class TestUpdateSovStructures(BaseTestCase):
+class TestUpdateSovStructures(NoSocketsTestCase):
     """
     Test the update_sov_structures task
     """
@@ -523,7 +525,7 @@ class TestUpdateSovStructures(BaseTestCase):
         self.assertIsNone(created[0].vulnerable_end_time)
 
 
-class TestUpdateSovCampaigns(BaseTestCase):
+class TestUpdateSovCampaigns(NoSocketsTestCase):
     """
     Test the update_sov_campaigns task
     """
@@ -541,6 +543,17 @@ class TestUpdateSovCampaigns(BaseTestCase):
         mock_exclude,
         mock_get_sov_campaigns,
     ):
+        """
+        Test that active campaigns are upserted and stale campaigns are pruned.
+
+        :param mock_bulk_get_or_create:
+        :param mock_campaign_all:
+        :param mock_bulk_create:
+        :param mock_exclude:
+        :param mock_get_sov_campaigns:
+        :return:
+        """
+
         mock_get_sov_campaigns.return_value = [
             MagicMock(
                 campaign_id=1001,
@@ -821,7 +834,7 @@ class TestUpdateSovCampaigns(BaseTestCase):
         self.assertEqual(len(created_arg), 0)
 
 
-class TestRunSovCampaignUpdates(BaseTestCase):
+class TestRunSovCampaignUpdates(NoSocketsTestCase):
     """
     Test the run_sov_campaign_updates task
     """

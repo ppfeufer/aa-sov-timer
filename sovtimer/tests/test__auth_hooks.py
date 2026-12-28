@@ -1,3 +1,7 @@
+"""
+Tests for the auth_hooks module of the AA Sovereignty Timer app.
+"""
+
 # Standard Library
 from http import HTTPStatus
 
@@ -5,12 +9,16 @@ from http import HTTPStatus
 from django.test import RequestFactory
 from django.urls import reverse
 
+# Alliance Auth
+from allianceauth.tests.auth_utils import AuthUtils
+from allianceauth.utils.testing import NoSocketsTestCase
+
 # AA Sovereignty Timer
 from sovtimer.auth_hooks import AaSovtimerMenuItem, register_menu
-from sovtimer.tests import BaseTestCase
+from sovtimer.tests import random_id
 
 
-class TestAaSovtimerMenuItem(BaseTestCase):
+class TestAaSovtimerMenuItem(NoSocketsTestCase):
     """
     Test the AaSovtimerMenuItem class
     """
@@ -25,24 +33,19 @@ class TestAaSovtimerMenuItem(BaseTestCase):
 
         self.menu_item = AaSovtimerMenuItem()
         self.factory = RequestFactory()
-
-    @classmethod
-    def setUpClass(cls) -> None:
-        """
-        Set up the test class by creating necessary test data, such as a fake user and expected HTML snippets for menu items and public pages.
-
-        :return:
-        :rtype:
-        """
-
-        super().setUpClass()
-
-        # User
-        cls.user_1001 = BaseTestCase.create_fake_user(
-            character_id=1009, character_name="Peter Parker"
+        self.user = AuthUtils.create_user(username="William Riker")
+        AuthUtils.add_main_character_2(
+            user=self.user,
+            name="William Riker",
+            character_id=random_id(),
+            corp_id=random_id(),
+            corp_name="Starfleet Command",
+            corp_ticker="SFC",
+            alliance_id=random_id(),
+            alliance_name="United Federation of Planets",
         )
 
-        cls.html_menu = f"""
+        self.html_menu = f"""
                     <li class="d-flex flex-wrap m-2 p-2 pt-0 pb-0 mt-0 mb-0 me-0 pe-0">
                         <i class="nav-link fa-regular fa-clock fa-fw align-self-center me-3"></i>
                         <a class="nav-link flex-fill align-self-center me-auto" href="{reverse('sovtimer:dashboard')}">
@@ -51,7 +54,7 @@ class TestAaSovtimerMenuItem(BaseTestCase):
                     </li>
                 """
 
-        cls.header_public_page = '<div class="navbar-brand">Sovereignty Timer</div>'
+        self.header_public_page = '<div class="navbar-brand">Sovereignty Timer</div>'
 
     def test_render_hook_with_user_logged_in(self):
         """
@@ -61,14 +64,14 @@ class TestAaSovtimerMenuItem(BaseTestCase):
         :rtype:
         """
 
-        self.client.force_login(user=self.user_1001)
+        self.client.force_login(user=self.user)
 
         response = self.client.get(path=reverse(viewname="authentication:dashboard"))
 
         self.assertEqual(first=response.status_code, second=HTTPStatus.OK)
         self.assertInHTML(
             needle=self.html_menu,
-            haystack=BaseTestCase.response_content_to_str(response),
+            haystack=response.content.decode(response.charset),
         )
 
     def test_render_hook_with_public_page(self):
@@ -104,7 +107,7 @@ class TestAaSovtimerMenuItem(BaseTestCase):
         self.assertEqual(self.menu_item.classes, "fa-regular fa-clock")
 
 
-class TestRegisterMenu(BaseTestCase):
+class TestRegisterMenu(NoSocketsTestCase):
     """
     Test the register_menu function
     """

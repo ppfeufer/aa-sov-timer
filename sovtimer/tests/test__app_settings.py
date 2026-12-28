@@ -5,12 +5,14 @@ Tests for the app settings
 # Django
 from django.test import override_settings
 
+# Alliance Auth
+from allianceauth.utils.testing import NoSocketsTestCase
+
 # AA Sovereignty Timer
 from sovtimer.app_settings import debug_enabled
-from sovtimer.tests import BaseTestCase
 
 
-class TestAppSettings(BaseTestCase):
+class TestDebugEnabled(NoSocketsTestCase):
     """
     Test the app settings
     """
