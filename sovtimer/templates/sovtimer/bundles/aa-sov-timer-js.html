@@ -1,5 +1,5 @@
-{% load sovtimer static %}
+{% load aa_sri static %}
 
 {% with aa_sov_timer_js='sovtimer/js/aa-sov-timer.min.js' %}
-    <script src="{% static aa_sov_timer_js %}"{% sovtimer_sri aa_sov_timer_js %}></script>
+    <script src="{% static aa_sov_timer_js %}"{% aa_sri aa_sov_timer_js %}></script>
 {% endwith %}
