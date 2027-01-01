@@ -56,6 +56,10 @@ Section Order:
 - Structure update caching is now applied only after a successful refresh, so temporary
   ESI failures are retried instead of suppressed for five minutes
 
+### Changed
+
+- Use AA template tag for Django SRI compatibility
+
 ## [5.4.0] - 2026-12-07
 
 ### Changed

@@ -15,7 +15,7 @@ from allianceauth.utils.testing import NoSocketsTestCase
 
 # AA Sovereignty Timer
 from sovtimer.auth_hooks import AaSovtimerMenuItem, register_menu
-from sovtimer.tests import random_id
+from sovtimer.tests.fixtures.randomise import random_id
 
 
 class TestAaSovtimerMenuItem(NoSocketsTestCase):

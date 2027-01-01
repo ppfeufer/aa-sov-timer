@@ -1,3 +1,5 @@
-{% load sri %}
+{% load aa_sri static %}
 
-{% sri_static "sovtimer/css/aa-sov-timer.min.css" %}
+{% with aa_sov_timer_css='sovtimer/css/aa-sov-timer.min.css' %}
+    <link rel="stylesheet" href="{% static aa_sov_timer_css %}"{% aa_sri aa_sov_timer_css %}>
+{% endwith %}
